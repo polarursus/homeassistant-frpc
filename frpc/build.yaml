@@ -5,4 +5,5 @@ build_from:
   armv7: ghcr.io/home-assistant/armv7-base:3.21
   armhf: ghcr.io/home-assistant/armhf-base:3.21
 args:
-  FRP_VERSION: "0.70.1"
+  FRP_VERSION: "0.73.0"
+  CADDY_VERSION: "2.11.9"

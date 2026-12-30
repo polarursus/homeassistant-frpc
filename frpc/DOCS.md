@@ -40,8 +40,41 @@ http:
     - 127.0.0.1
 ```
 
+Since Home Assistant 2026.8 these settings are in the user interface instead:
+Settings, System, Network, **HTTP server**. Turn on **Trust X-Forwarded-For**
+and add `127.0.0.1` to **Trusted proxies**.
+
 Restart Home Assistant afterwards. Never widen `trusted_proxies` to
 `0.0.0.0/0` - that lets anyone forge their own client address.
+
+## End-to-end encryption
+
+With proxy type `http` the server holds the certificate, decrypts every request
+and could read it. Turn on **End-to-end encryption** and the encryption ends in
+this add-on instead: the server passes the connections on unopened.
+
+1. Set **Public domain**. Its DNS record has to point at the server already.
+2. Set **Proxy type**:
+   - `https` if frps itself takes the visitors on port 443.
+   - `tcp` if something in front of frps routes the names and passes the
+     visitor's address on (PROXY protocol). Fill in **Remote port**.
+3. Leave **Home Assistant address** and **Home Assistant port** as they are, and
+   leave the SSL settings of Home Assistant itself empty.
+4. Start the add-on. The log says `certificate obtained successfully` within a
+   minute. It is renewed without you.
+
+The certificate comes from Let's Encrypt, and its check arrives through the
+tunnel on port 443. No other port and no DNS token is needed.
+
+Home Assistant still learns each visitor's real address, so IP bans work. A
+connection whose visitor is not named is refused: Home Assistant would take it
+for somebody on your own network. If you get a 403 that says so, use the other
+proxy type.
+
+Whoever runs the server could get a certificate for your domain as well. To rule
+that out, restart the add-on once it has its certificate: the log then shows a
+CAA record made out to this add-on alone. Add it to your DNS. After reinstalling
+the add-on without its backup, remove the record first.
 
 ## Bring your own config
 
@@ -92,8 +125,9 @@ you restart it, so restart the add-on after editing.
 | `remotePort` | `8123` | for `tcp` |
 | `localIP` | `127.0.0.1` | where Home Assistant listens |
 | `localPort` | `8123` | Home Assistant port |
-| `useEncryption` | `true` | encrypt tunnel payload |
-| `useCompression` | `true` | compress tunnel payload |
+| `endToEnd` | `false` | HTTPS ends in the add-on; for `https` and `tcp`, needs `customDomain` |
+| `useEncryption` | `true` | encrypt tunnel payload; not used with `endToEnd` |
+| `useCompression` | `true` | compress tunnel payload; not used with `endToEnd` |
 | `logLevel` | `info` | `trace`, `debug`, `info`, `warn`, `error` |
 
 ## When it does not connect

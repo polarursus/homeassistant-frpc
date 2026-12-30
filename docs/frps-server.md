@@ -37,7 +37,7 @@ Substitute your architecture: `amd64`, `arm64`, `arm_hf` (ARMv7) or `arm`
 (ARMv6).
 
 ```bash
-VERSION=0.70.1
+VERSION=0.73.0
 ARCH=amd64
 cd /tmp
 curl -fsSLO "https://github.com/fatedier/frp/releases/download/v${VERSION}/frp_${VERSION}_linux_${ARCH}.tar.gz"

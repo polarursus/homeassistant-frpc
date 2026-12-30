@@ -21,7 +21,9 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq shellcheck
-          shellcheck server/install-frps.sh frpc/run.sh
+          shellcheck server/install-frps.sh frpc/run.sh tests/run_test.sh
+      - name: What the options turn into
+        run: bash tests/run_test.sh
 
   yaml:
     name: YAML

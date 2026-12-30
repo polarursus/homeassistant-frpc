@@ -76,7 +76,8 @@ nothing stops you running frpc on another always-on machine on the LAN:
 ```yaml
 services:
   frpc:
-    image: snowdreamtech/frpc:0.70.1
+    image: fatedier/frpc:v0.73.0
+    command: ["-c", "/etc/frp/frpc.toml"]
     restart: unless-stopped
     network_mode: host
     volumes:

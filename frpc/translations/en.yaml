@@ -61,6 +61,12 @@ configuration:
   localPort:
     name: Home Assistant port
     description: The Home Assistant port, 8123 unless you changed it.
+  endToEnd:
+    name: End-to-end encryption
+    description: >-
+      The browser's encryption ends in this add-on, not on the server, which
+      then cannot read what passes. The add-on gets the certificate for the
+      public domain itself. Needs proxy type https or tcp.
   useEncryption:
     name: Encrypt tunnel traffic
     description: Encrypts the payload travelling between frpc and frps.

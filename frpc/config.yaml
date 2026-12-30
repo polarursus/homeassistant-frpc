@@ -1,7 +1,7 @@
 ---
 name: "FRP Client"
 description: "Expose Home Assistant through a remote frps server - works behind CGNAT, with TCP, KCP, QUIC or WebSocket transports"
-version: "1.1.1"
+version: "1.2.0"
 slug: "frpc"
 url: "https://github.com/polarursus/homeassistant-frpc"
 init: false
@@ -30,6 +30,7 @@ options:
   remotePort: 8123
   localIP: "127.0.0.1"
   localPort: 8123
+  endToEnd: false
   useEncryption: true
   useCompression: true
   logLevel: "info"
@@ -47,6 +48,7 @@ schema:
   remotePort: port
   localIP: str
   localPort: port
+  endToEnd: bool
   useEncryption: bool
   useCompression: bool
   logLevel: "list(trace|debug|info|warn|error)"

@@ -24,7 +24,7 @@ over a fixed template, so there is no way to pick a transport, turn TLS off, or
 describe more than one tunnel. This one ships current frp, exposes the settings
 that matter, and gets out of the way entirely when you hand it your own TOML.
 
-- **frp 0.70.1**, checksum-verified at build time
+- **frp 0.73.0**, checksum-verified at build time
 - **All transports** - `tcp`, `kcp`, `quic`, `websocket`, `wss`. KCP and QUIC get
   through where TCP is throttled
 - **Bring your own config** - point it at an `frpc.toml` and it runs that

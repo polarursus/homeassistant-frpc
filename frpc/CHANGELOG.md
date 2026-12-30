@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- Added `endToEnd`: HTTPS ends in the add-on instead of on the server. It gets
+  and renews the certificate for the public domain through the tunnel, without
+  port 80 or a DNS token
+- Updated frp to 0.73.0
+
 ## 1.1.1
 
 - Read the options from `/data/options.json` instead of the Supervisor API.

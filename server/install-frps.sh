@@ -5,7 +5,7 @@
 set -euo pipefail
 
 FRP_REPO="fatedier/frp"
-FALLBACK_VERSION="0.70.1"
+FALLBACK_VERSION="0.73.0"
 INSTALL_DIR="/usr/local/bin"
 CONFIG_DIR="/etc/frp"
 CONFIG_FILE="${CONFIG_DIR}/frps.toml"
